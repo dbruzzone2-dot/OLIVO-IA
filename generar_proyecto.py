@@ -97,6 +97,35 @@ def g(d, key, default="No informado"):
     return v
 
 
+def fmt(n):
+    """Formato de moneda chileno: separador de miles con punto."""
+    return "{:,.0f}".format(round(n)).replace(",", ".")
+
+
+def compute_items(data):
+    """Procesa data['plan_gastos'] -> lista de items con neto, iva, bruto.
+    Cada item de entrada: {tipo, detalle, cantidad, unidad, bruto_unitario}.
+    IVA chileno = 19%. bruto_total = cantidad * bruto_unitario."""
+    items = []
+    for it in data.get('plan_gastos', []):
+        cant = it.get('cantidad', 1)
+        bu = it.get('bruto_unitario', 0)
+        bruto = round(cant * bu)
+        neto = round(bruto / 1.19)
+        iva = bruto - neto
+        items.append({
+            "tipo": it.get('tipo', ''),
+            "detalle": it.get('detalle', ''),
+            "cantidad": cant,
+            "unidad": it.get('unidad', 'unidad'),
+            "bruto_unitario": bu,
+            "neto": neto,
+            "iva": iva,
+            "bruto": bruto,
+        })
+    return items
+
+
 # ---------------------------------------------------------------- builder ----
 
 def build(data, out_path):
@@ -105,6 +134,12 @@ def build(data, out_path):
     st = doc.styles['Normal']
     st.font.name = 'Calibri'
     st.font.size = Pt(10)
+
+    # ---- procesamiento financiero del plan de inversion ----
+    items = compute_items(data)
+    total_bruto = sum(it['bruto'] for it in items)
+    valor_total_txt = ("$ " + fmt(total_bruto)) if items else g(
+        data, 'valor_bruto_total', "$ ____________  (a completar por el formulador)")
 
     # ============================== PORTADA ==============================
     add_title(doc, "PROYECTO DE INVERSIÓN", size=20, space_before=40, space_after=10)
@@ -203,28 +238,38 @@ def build(data, out_path):
     cell_text(c, g(data, 'justificacion'), size=10)
     h2 = tr.add_row().cells[0]
     cell_text(h2, "Valor bruto total del Proyecto ($)", bold=True, size=9, bg=GRIS_ENC)
-    cell_text(tr.add_row().cells[0], g(data, 'valor_bruto_total', "$ ____________  (a completar por el formulador)"), size=10)
+    cell_text(tr.add_row().cells[0], valor_total_txt, bold=True, size=10)
 
     # ===================== PROYECTO DE INVERSIÓN =========================
-    # Seccion 4: se deja con el formato tal cual para completar valores.
     add_title(doc, "Proyecto de inversión", size=13, align='left')
     ti = styled_table(doc, 1, 5)
     hdr = ti.rows[0].cells
     for i, t in enumerate(["Tipo de Inversión", "Descripción de la inversión", "Cantidad", "Unidad", "Valor bruto ($)"]):
         cell_text(hdr[i], t, bold=True, size=9, align='center', bg=GRIS_ENC)
     set_repeat_header(ti.rows[0])
-    # filas por tipo, con la descripcion derivada del Plan de Inversion (brechas)
-    inv = data.get('inversiones', {})  # dict tipo -> descripcion
     tipos = ["Maquinaria", "Infraestructura", "Equipamiento",
              "Insumos - Material vegetal o animal", "Mano de obra/Flete",
              "Aporte pecuniario", "Aporte no pecuniario"]
     for tp in tipos:
-        r = ti.add_row().cells
-        cell_text(r[0], tp, bold=True, size=9, bg=GRIS_ENC)
-        cell_text(r[1], inv.get(tp, ""), size=9)
-        cell_text(r[2], "", size=9)
-        cell_text(r[3], "", size=9)
-        cell_text(r[4], "", size=9)
+        tp_items = [it for it in items if it['tipo'] == tp]
+        if tp_items:
+            for it in tp_items:
+                r = ti.add_row().cells
+                cell_text(r[0], tp, bold=True, size=9, bg=GRIS_ENC)
+                cell_text(r[1], it['detalle'], size=9)
+                cell_text(r[2], str(it['cantidad']), size=9, align='center')
+                cell_text(r[3], it['unidad'], size=9, align='center')
+                cell_text(r[4], "$ " + fmt(it['bruto']), size=9, align='right')
+        else:
+            r = ti.add_row().cells
+            cell_text(r[0], tp, bold=True, size=9, bg=GRIS_ENC)
+            for i in range(1, 5):
+                cell_text(r[i], "", size=9)
+    # fila total
+    rtot = ti.add_row().cells
+    cell_text(rtot[0].merge(rtot[1]).merge(rtot[2]).merge(rtot[3]), "VALOR BRUTO TOTAL ($)",
+              bold=True, size=9, align='right', bg=GRIS_ENC)
+    cell_text(rtot[4], ("$ " + fmt(total_bruto)) if items else "", bold=True, size=9, align='right', bg=GRIS_ENC)
 
     # ============== PROPUESTA DE LABORES AGROECOLÓGICAS ==================
     add_title(doc, "Propuesta de labores agroecológicas", size=13, align='left')
@@ -304,15 +349,35 @@ def build(data, out_path):
     for i, t in enumerate(cab):
         cell_text(tp.rows[0].cells[i], t, bold=True, size=9, align='center', bg=GRIS_ENC)
     set_repeat_header(tp.rows[0])
-    # filas en blanco para completar + fila total
-    for _ in range(6):
-        r = tp.add_row().cells
-        for i in range(7):
-            cell_text(r[i], "", size=9)
-    rt = tp.add_row().cells
-    cell_text(rt[0], "TOTAL PROYECTO", bold=True, size=9, bg=GRIS_ENC)
-    for i in range(1, 7):
-        cell_text(rt[i], "", size=9, bg=GRIS_ENC)
+    if items:
+        for it in items:
+            r = tp.add_row().cells
+            cell_text(r[0], it['detalle'], size=9)
+            cell_text(r[1], it['unidad'], size=9, align='center')
+            cell_text(r[2], str(it['cantidad']), size=9, align='center')
+            cell_text(r[3], "$ " + fmt(it['bruto_unitario']), size=9, align='right')
+            cell_text(r[4], "$ " + fmt(it['neto']), size=9, align='right')
+            cell_text(r[5], "$ " + fmt(it['iva']), size=9, align='right')
+            cell_text(r[6], "$ " + fmt(it['bruto']), size=9, align='right')
+        tot_neto = sum(it['neto'] for it in items)
+        tot_iva = sum(it['iva'] for it in items)
+        rt = tp.add_row().cells
+        cell_text(rt[0], "TOTAL PROYECTO", bold=True, size=9, bg=GRIS_ENC)
+        cell_text(rt[1], "", size=9, bg=GRIS_ENC)
+        cell_text(rt[2], "", size=9, bg=GRIS_ENC)
+        cell_text(rt[3], "", size=9, bg=GRIS_ENC)
+        cell_text(rt[4], "$ " + fmt(tot_neto), bold=True, size=9, align='right', bg=GRIS_ENC)
+        cell_text(rt[5], "$ " + fmt(tot_iva), bold=True, size=9, align='right', bg=GRIS_ENC)
+        cell_text(rt[6], "$ " + fmt(total_bruto), bold=True, size=9, align='right', bg=GRIS_ENC)
+    else:
+        for _ in range(6):
+            r = tp.add_row().cells
+            for i in range(7):
+                cell_text(r[i], "", size=9)
+        rt = tp.add_row().cells
+        cell_text(rt[0], "TOTAL PROYECTO", bold=True, size=9, bg=GRIS_ENC)
+        for i in range(1, 7):
+            cell_text(rt[i], "", size=9, bg=GRIS_ENC)
 
     # ====================== RESUMEN FINANCIAMIENTO =======================
     add_title(doc, "Resumen financiamiento del proyecto", size=13, align='left')
@@ -322,13 +387,17 @@ def build(data, out_path):
         cell_text(r[0], a, bold=bold, size=9, bg=bg)
         cell_text(r[1], b, bold=bold, size=9, bg=bg)
         cell_text(r[2], c, bold=bold, size=9, bg=bg)
+    # incentivo AFCI: hasta el 100% con tope de $5.000.000
+    incentivo = min(total_bruto, 5000000) if items else 0
+    aporte_propio = max(total_bruto - 5000000, 0) if items else 0
+    monto_txt = ("$ " + fmt(total_bruto)) if items else "____________"
     frow("Valor bruto total de la inversión productiva ($)", "Incentivo programa AFCI", "Aporte propio", bold=True, bg=GRIS_ENC)
-    frow(g(data, 'valor_bruto_total', "____________"), "", "")
-    frow("Aplica si el valor bruto total de la inversión es superior a $5.000.000", "", "", bg=GRIS_ENC)
-    frow("Hasta el 100% del valor bruto total de la inversión con tope de $5.000.000",
-         "Recursos propios ($)", "Crédito INDAP ($)", bold=True, bg=GRIS_ENC)
-    frow("Aporte en dinero (incluye otras fuentes de financiamiento, no INDAP)",
-         "En caso de solicitar crédito, indicar monto", "")
+    frow(monto_txt, ("$ " + fmt(incentivo)) if items else "", ("$ " + fmt(aporte_propio)) if items else "")
+    frow("Aplica si el valor bruto total de la inversión es superior a $5.000.000",
+         "Hasta el 100% del valor bruto total de la inversión con tope de $5.000.000", "", bg=GRIS_ENC)
+    frow("Recursos propios ($)", "Crédito INDAP ($)", "", bold=True, bg=GRIS_ENC)
+    frow("$ " + fmt(aporte_propio) if items else "0", "0",
+         "Aporte en dinero (incluye otras fuentes de financiamiento, no INDAP); en caso de solicitar crédito, indicar monto")
     add_par(doc, "Deben ser coherentes con la(s) cotización(es) presentada(s).", size=9)
 
     doc.save(out_path)

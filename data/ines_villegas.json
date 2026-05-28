@@ -28,14 +28,17 @@
   "agroecol_desarrollo": "Sí / Ocasional",
   "organico": "No",
   "agroecol_practicas": "Manejo del huerto de palto con incorporación ocasional de criterios agroecológicos.",
-  "ejes_estrategicos": ["Agricultura sostenible y resiliente", "Mercados inclusivos"],
+  "ejes_estrategicos": [
+    "Agricultura sostenible y resiliente",
+    "Mercados inclusivos"
+  ],
   "indicador": "Incorporación de riego tecnificado, estanque acumulador de agua, infraestructura de postcosecha y mecanización para mejorar la eficiencia hídrica, reducir pérdidas de postcosecha y fortalecer la comercialización del palto.",
   "asesor": "Lesly Meza Morales",
   "asesor_fono": "+569 79304568",
   "asesor_mail": "lesly.riohuasco@gmail.com",
   "fecha_presentacion": "____ / ____ / 2026",
   "valor_bruto_total": "$ ____________  (a completar por el formulador según cotizaciones)",
-  "justificacion": "Situación actual: Inés Isolina Villegas Campillay, agricultora de 74 años perteneciente al pueblo Diaguita, desarrolla su actividad en la localidad de Conay, comuna de Alto del Carmen, en un predio propio con título inscrito de 1,38 hectáreas dedicado a la producción de palto, con avicultura de autoconsumo como rubro secundario. Posee 30 años de experiencia, producción con buen estado sanitario, disponibilidad permanente de agua superficial y ubicación con acceso a mercados regionales. En la temporada anterior produjo 2.000 kg de palto, comercializando 1.900 kg a $2.000/kg, con ingresos por venta de $3.800.000 y un margen bruto estimado de $3.250.000.\n\nProblemas detectados: falta de riego tecnificado (riego por surco), escaso acceso a tecnología y maquinaria moderna, ausencia de galpón productivo y bodega de acopio, dependencia de intermediarios para la venta, ausencia de análisis de suelo y foliar, y falta de capital de inversión.\n\nSolución propuesta: habilitar un galpón para minipacking destinado al manejo y clasificación de la fruta, incorporar un estanque acumulador para el almacenamiento de agua y mejorar la eficiencia hídrica, y dotar al predio de un motocultor e insumos para mejorar las labores agrícolas.\n\nDescripción del proyecto: el proyecto contempla galpón para minipacking, estanque acumulador y motocultor con insumos, inversiones derivadas directamente de las brechas de tecnología, infraestructura, maquinaria y capital detectadas en el Plan de Acción e Intervención, en coherencia con los ejes de agricultura sostenible y resiliente y de mercados inclusivos.",
+  "justificacion": "Situación actual: Inés Isolina Villegas Campillay, agricultora de 74 años perteneciente al pueblo Diaguita, desarrolla su actividad en la localidad de Conay, comuna de Alto del Carmen, en un predio propio con título inscrito de 1,38 hectáreas dedicado a la producción de palto, con avicultura de autoconsumo como rubro secundario. Posee 30 años de experiencia, producción con buen estado sanitario, disponibilidad permanente de agua superficial y ubicación con acceso a mercados regionales. En la temporada anterior produjo 2.000 kg de palto, comercializando 1.900 kg a $2.000/kg, con ingresos por venta de $3.800.000 y un margen bruto estimado de $3.250.000.\n\nProblemas detectados: falta de riego tecnificado (riego por surco), escaso acceso a tecnología y maquinaria moderna, ausencia de galpón productivo y bodega de acopio, dependencia de intermediarios para la venta, ausencia de análisis de suelo y foliar, y falta de capital de inversión.\n\nSolución propuesta: habilitar un galpón para minipacking destinado al manejo y clasificación de la fruta, incorporar un estanque acumulador para el almacenamiento de agua y mejorar la eficiencia hídrica, y dotar al predio de un motocultor e insumos para mejorar las labores agrícolas.\n\nDescripción del proyecto: el proyecto contempla galpón para minipacking, estanque acumulador y motocultor con insumos, inversiones derivadas directamente de las brechas de tecnología, infraestructura, maquinaria y capital detectadas en el Plan de Acción e Intervención, en coherencia con los ejes de agricultura sostenible y resiliente y de mercados inclusivos.\n\nEl plan de inversión propuesto contempla: Motocultor para labores agrícolas ($1.600.000); Galpón para minipacking ($2.000.000); Estanque acumulador de agua ($1.250.000); Flete y traslado ($150.000), alcanzando un valor bruto total de $5.000.000, equivalente al incentivo del Programa AFCI con tope de $5.000.000 (aporte propio $0). Los valores señalados son referenciales de mercado y deberán respaldarse con las cotizaciones correspondientes.",
   "antecedentes_tecnicos": "El sitio productivo corresponde a un predio propio de 1,38 hectáreas (rol 906-56) ubicado en la localidad de Conay, comuna de Alto del Carmen, Región de Atacama, destinado a la producción de palto, complementada con avicultura de autoconsumo. La unidad productiva cuenta con casa habitación y predio agrícola sin galpón productivo ni bodega propia, sistema de riego por surco y maquinaria e implementos básicos en estado regular. No cuenta con trabajadores permanentes. La producción se concentra en una temporada al año, con 2.000 kg de palto en la temporada anterior. La problemática a abordar se relaciona con la baja eficiencia del riego por surco, la falta de infraestructura de manejo y postcosecha y la baja tecnificación, factores que limitan la competitividad y la comercialización de la fruta.",
   "antecedentes_legales": "La tenencia de la tierra es propia con título inscrito, sobre una superficie predial aproximada de 1,38 hectáreas (rol 906-56), en la localidad de Conay, comuna de Alto del Carmen. La usuaria declara contar con derechos de agua, utilizando actualmente riego superficial por surco. Caudal de agua usada, canal de origen y georreferencia de pozo: No informado.",
   "otros": "Usuaria perteneciente al pueblo Diaguita. Participa en PRODESAL; vinculación institucional con INDAP y SERCOTEC; sin financiamiento vigente.",
@@ -50,8 +53,47 @@
     "Aporte no pecuniario": ""
   },
   "labores_agroecologicas": [
-    {"labor": "Riego eficiente y conservación del recurso hídrico mediante estanque acumulador.", "verificador": "Registro fotográfico e informe técnico de asesoría PRODESAL."},
-    {"labor": "Incorporación de materia orgánica al suelo a partir de residuos del huerto.", "verificador": "Registro fotográfico e informe técnico de asesoría PRODESAL."},
-    {"labor": "Manejo integrado de plagas y control mecánico de malezas en el palto.", "verificador": "Registro fotográfico e informe técnico de asesoría PRODESAL."}
+    {
+      "labor": "Riego eficiente y conservación del recurso hídrico mediante estanque acumulador.",
+      "verificador": "Registro fotográfico e informe técnico de asesoría PRODESAL."
+    },
+    {
+      "labor": "Incorporación de materia orgánica al suelo a partir de residuos del huerto.",
+      "verificador": "Registro fotográfico e informe técnico de asesoría PRODESAL."
+    },
+    {
+      "labor": "Manejo integrado de plagas y control mecánico de malezas en el palto.",
+      "verificador": "Registro fotográfico e informe técnico de asesoría PRODESAL."
+    }
+  ],
+  "plan_gastos": [
+    {
+      "tipo": "Maquinaria",
+      "detalle": "Motocultor para labores agrícolas",
+      "cantidad": 1,
+      "unidad": "unidad",
+      "bruto_unitario": 1600000
+    },
+    {
+      "tipo": "Infraestructura",
+      "detalle": "Galpón para minipacking",
+      "cantidad": 1,
+      "unidad": "global",
+      "bruto_unitario": 2000000
+    },
+    {
+      "tipo": "Infraestructura",
+      "detalle": "Estanque acumulador de agua",
+      "cantidad": 1,
+      "unidad": "global",
+      "bruto_unitario": 1250000
+    },
+    {
+      "tipo": "Mano de obra/Flete",
+      "detalle": "Flete y traslado",
+      "cantidad": 1,
+      "unidad": "servicio",
+      "bruto_unitario": 150000
+    }
   ]
 }
