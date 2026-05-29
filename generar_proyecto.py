@@ -11,12 +11,52 @@ Uso:  python3 generar_proyecto.py <ruta_json> <ruta_salida_docx>
 import json
 import sys
 
+import os
+
 from docx import Document
-from docx.shared import Pt, RGBColor
+from docx.shared import Pt, RGBColor, Cm, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+
+MEDIA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "formato", "media")
+
+
+def add_logos(doc):
+    """Inserta los logos del formato oficial en el encabezado:
+    primera página -> Gobierno Regional de Atacama, USACH e INDAP;
+    páginas siguientes -> Programa TAS e INDAP."""
+    sec = doc.sections[0]
+    sec.different_first_page_header_footer = True
+
+    def logo_row(container, imgs):
+        # tabla sin bordes con un logo por celda, centrados
+        t = container.add_table(rows=1, cols=len(imgs), width=Inches(6.5))
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = True
+        for cell, (path, w) in zip(t.rows[0].cells, imgs):
+            p = cell.paragraphs[0]
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            if os.path.exists(path):
+                p.add_run().add_picture(path, width=w)
+
+    # encabezado primera página (portada)
+    fh = sec.first_page_header
+    fh.is_linked_to_previous = False
+    logo_row(fh, [
+        (os.path.join(MEDIA, "image3.png"), Cm(4.4)),   # Gobierno Regional de Atacama
+        (os.path.join(MEDIA, "image1.png"), Cm(3.8)),   # USACH
+        (os.path.join(MEDIA, "image2.png"), Cm(2.1)),   # INDAP - Min. Agricultura
+    ])
+
+    # encabezado páginas siguientes
+    dh = sec.header
+    dh.is_linked_to_previous = False
+    logo_row(dh, [
+        (os.path.join(MEDIA, "image4.png"), Cm(2.0)),   # Programa TAS
+        (os.path.join(MEDIA, "image5.jpg"), Cm(3.4)),   # INDAP
+    ])
 
 # ---------------------------------------------------------------- helpers ----
 
@@ -134,6 +174,9 @@ def build(data, out_path):
     st = doc.styles['Normal']
     st.font.name = 'Calibri'
     st.font.size = Pt(10)
+
+    # logos institucionales del formato oficial (encabezados)
+    add_logos(doc)
 
     # ---- procesamiento financiero del plan de inversion ----
     items = compute_items(data)
