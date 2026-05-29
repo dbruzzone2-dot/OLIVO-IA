@@ -9,7 +9,7 @@ from docx import Document
 from docx.shared import Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
-PLANTILLA = "/root/.claude/uploads/17bb3bef-7c62-425d-9fbd-4ffd0c51119a/3c995f8f-Formato_oficial__Proyecto_inversion_.docx"
+PLANTILLA = "/root/.claude/uploads/ce5b7c6f-8410-4163-aac6-806972c83007/d8732fb9-Formato_oficial__Proyecto_inversion_.docx"
 
 SALIDA = {
  "bruno": "BRUNO BARAQUI RISSI", "maria_rojas": "MARIA ROJAS MIRANDA",
